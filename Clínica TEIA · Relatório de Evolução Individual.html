@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O semestre de João Miguel – TEIA 2026-2</title>
+<style>
+:root{--azul:#1AABE3;--roxo:#4A4396;--azul-c:#E6F6FD;--roxo-c:#EEEDF8;--verde:#2FA86B;--verde-c:#E5F6EC;--amar:#F4B400;--amar-c:#FFF6DA;--cinza:#6B6F7B;--tinta:#22223A;--rosa:#E85D9C}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Nunito","Segoe UI",system-ui,-apple-system,sans-serif;color:var(--tinta);background:#FAFBFF;line-height:1.55;font-size:17px}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+header.hero{background:linear-gradient(135deg,var(--roxo) 0%,#5F58B3 55%,var(--azul) 100%);color:#fff;padding:36px 0 70px;position:relative;overflow:hidden}
+.hero .bolha{position:absolute;border-radius:50%;background:rgba(255,255,255,.09)}
+.hero-top{display:flex;align-items:center;gap:16px}
+.hero-top img{width:74px;height:auto;background:#fff;border-radius:16px;padding:6px}
+.hero-top small{opacity:.9;font-weight:600;letter-spacing:.04em;text-transform:uppercase;font-size:13px}
+.hero h1{font-size:clamp(28px,4.5vw,44px);margin:26px 0 6px;line-height:1.15}
+.hero p.sub{font-size:19px;margin:0;opacity:.95}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:6px 14px;border-radius:999px;font-size:14px;font-weight:600}
+.onda{display:block;width:100%;height:60px;margin-top:-58px;position:relative}
+section{margin:38px 0}
+h2{font-size:26px;color:var(--roxo);margin:0 0 6px;display:flex;align-items:center;gap:10px}
+h2 .ic{font-size:30px}
+p.lead{color:var(--cinza);margin:0 0 18px}
+.card{background:#fff;border-radius:22px;padding:22px 24px;box-shadow:0 4px 18px rgba(74,67,150,.08);border:1px solid #ECEBF7}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.legenda .card{text-align:center;padding:18px}
+.legenda .em{font-size:38px}
+.legenda b{display:block;font-size:18px;margin-top:4px}
+.legenda span{font-size:14px;color:var(--cinza)}
+.st{display:inline-block;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.st.int{background:var(--amar-c);color:#8A6500}.st.adq{background:var(--verde-c);color:#1C7446}.st.man{background:var(--azul-c);color:#0B6F99}.st.gen{background:var(--roxo-c);color:var(--roxo)}.st.sem{background:#F0F0F3;color:var(--cinza)}.st.par{background:var(--amar-c);color:#8A6500}
+.numeros .card{text-align:center}
+.numeros .n{font-size:44px;font-weight:800;line-height:1}
+.numeros .l{font-size:15px;color:var(--cinza);margin-top:6px}
+.barra{margin:14px 0}
+.barra .top{display:flex;justify-content:space-between;font-weight:700;font-size:16px}
+.trilho{height:22px;border-radius:999px;background:#F0F0F3;overflow:hidden;display:flex;margin-top:6px}
+.trilho i{display:block;height:100%}
+.trilho .a{background:var(--verde)}.trilho .h{background:var(--amar)}.trilho .x{background:#E57373}
+.chave{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--cinza);margin-top:6px}
+.chave em{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.area{border-top:6px solid var(--azul)}
+.area h3{margin:0 0 4px;font-size:22px;display:flex;align-items:center;gap:10px}
+.area h3 .ic{font-size:30px}
+.area .oque{color:var(--cinza);margin:0 0 14px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.cols h4{margin:0 0 8px;font-size:16px}
+ul.lista{list-style:none;padding:0;margin:0}
+ul.lista li{padding:7px 0;border-bottom:1px dashed #E5E4F2;display:flex;justify-content:space-between;gap:10px;align-items:flex-start;font-size:15.5px}
+ul.lista li:last-child{border-bottom:0}
+details{margin-top:14px;background:#F7F7FC;border-radius:14px;padding:10px 16px}
+summary{cursor:pointer;font-weight:700;color:var(--roxo);font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid #E5E4F2;vertical-align:top}
+th{color:var(--roxo);font-size:13px;text-transform:uppercase;letter-spacing:.03em}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.metas li{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px dashed #E5E4F2}
+.metas li:last-child{border:0}
+.metas .em{font-size:26px;line-height:1}
+.metas .t{flex:1}
+.metas .t small{display:block;color:var(--cinza);font-size:14px}
+.casa .card{border-left:8px solid var(--rosa)}
+.casa .em{font-size:34px}
+.casa h4{margin:6px 0 4px;font-size:18px}
+.casa p{margin:0;font-size:15.5px}
+.casa small{display:block;color:var(--cinza);margin-top:8px;font-size:13px}
+.aviso{background:#FFF1F7;border:2px dashed var(--rosa);border-radius:18px;padding:14px 18px;font-size:15px;margin-bottom:16px}
+.vazio{background:#F7F7FC;border:2px dashed #D9D8EA;border-radius:18px;padding:16px 20px;color:var(--cinza)}
+.glossario dt{font-weight:800;color:var(--roxo);margin-top:12px}
+.glossario dd{margin:2px 0 0}
+.passos{background:linear-gradient(135deg,var(--azul-c),var(--roxo-c));border:0}
+footer{background:var(--roxo);color:#fff;padding:26px 0;margin-top:50px;font-size:14px}
+footer p{margin:6px 0;opacity:.92}
+nav.ind{display:flex;flex-wrap:wrap;gap:8px;margin-top:-20px;position:relative}
+nav.ind a{background:#fff;color:var(--roxo);text-decoration:none;font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px;box-shadow:0 3px 10px rgba(74,67,150,.12)}
+nav.ind a:hover{background:var(--roxo);color:#fff}
+@media print{nav.ind{display:none}details{display:block}details[open] summary~*,details summary~*{display:block}body{background:#fff}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <span class="bolha" style="width:220px;height:220px;right:-60px;top:-60px"></span>
+  <span class="bolha" style="width:120px;height:120px;right:140px;bottom:10px"></span>
+  <span class="bolha" style="width:60px;height:60px;left:45%;top:30px"></span>
+  <div class="wrap">
+    <div class="hero-top"><img src="data:image/png;base64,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JBMYNDrvwRtWZPJ/Higco9cbSsawdY95wA8h25PGtqvVg8YcJEIiUooAaHQ1PPz0tfzOXsQDsoC1aZYm3nsQUKS0NjoMtNYIQAAKYdgXhIjCzN57ZmEegT22H5IISStNGrznnKAMUAAcs7eZczY34YiISill8gJp/odAcn+TCO9DrDu64wEJBhHvqT/2tDCK946FARnQepf2OtZZRSoIQxNEmohAclIoQSWDEGbACMHMAkiEOIDBbKdtccQYfrc05C2lRHthZt4nzWaj0Wg1W71OJ+l2s37fZSk7z94PsCNIoBQYTWFIhYIpV6LaWGlqqjY2ViMKd1yK8415MBZ0OMcK9+Z43SCTgwRId7HoDD5Z2l5eXltZ3dpq9LudLE3ZOgEArTCMqFjUtVrhyPzk3NycUdE9iq8yaEbc3xSMfsBDvnPaJ5k74Gk60MEY/ibth3zKL8X3uBEPM19qb4kQBj0JuQpXOR02SLezdef28spKq9V2ScoiogmjmIzeoTn2e3TJsn6n3e8lNkul17cbG42N9eZWo91odFutpN1J+32bpmwzdnkLuwASaIUmoChUpWJQGYsmJsoz07WZmdrkRLlcDsrloFyp0DDFcsAlGw022zkDcdeqsIiIHkyS8d1uZ2ur32j0llead26vLS1tbda77VbWT721A+GIY1WumKmJ0rFjUydOTM3OVienSrValVD7PIgVSZJsZbW1WW+DABHm503ynuxBYWZYHxUCgkDL5GTlyJGpkU/a7yeLi+tbW13rcE8b5X3RHBIanJ2tzc1N0lAndTrd5ZWNRiOxdhA85W3TgohESimlFBIBCHvOMms0zUyVp6bKcRwR0s5Zf2naW13dWllt37y1dvXa8tJiq9HMksQLs9YYxzoIdguHyCCMBBEW6XRaN27cunp16c5Ca23NbW1xq83Wkgh5RvbiWTiHlLDIDhuERIRIBESkFCqFSkEU8nhNjh4Lzp+fePrpR2Znj+QOvAws60GYD+7roAyFg5kbjc1f/erqG2/cuXY92WqoJCXvwTv2A+sy0JxKkVKktVIkhdgdmZcvfWn+q199fHpqClGxQGZ7167d+d73br72+rpnjiLyngdqa297iwCERFAu9r/03Px3vvOVWm3QNrK0uPaf//wXv3ynnqQFZia0cr/OGAFApADEVsrZt7557vd+77koGmjca9du/u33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" alt="Logotipo TEIA AGIR"><div><small>Clínica TEIA · Relatório de Evolução Individual</small><br><b>2º semestre de 2026</b></div></div>
+    <h1>🌈 O semestre de João Miguel</h1>
+    <p class="sub">Um resumo visual do que ele aprendeu, do que está aprendendo e de como cada pessoa pode participar do cuidado.</p>
+    <div class="chips">
+      <span class="chip">👦 João Miguel Castilho Rezio da Silva</span>
+      <span class="chip">🎂 Nascimento: 19/10/2021</span>
+      <span class="chip">🧩 Programa: VB-MAPP Nível 3</span>
+      <span class="chip">📅 Dados do sistema de 10/12/2026</span>
+    </div>
+  </div>
+</header>
+<svg class="onda" viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0,30 C240,70 480,0 720,28 C960,56 1200,8 1440,32 L1440,60 L0,60 Z" fill="#FAFBFF"/></svg>
+
+<div class="wrap">
+<nav class="ind">
+  <a href="#ler">📖 Como ler</a><a href="#numeros">📊 Em números</a><a href="#areas">🧠 Áreas</a><a href="#metas">🎯 Metas</a><a href="#casa">🏡 Em casa</a><a href="#glossario">🔤 Glossário</a>
+</nav>
+
+<section id="ler">
+  <h2><span class="ic">📖</span> Como ler este relatório</h2>
+  <p class="lead">Cada habilidade trabalhada nas sessões recebe uma "etapa". Pense nela como uma plantinha que cresce:</p>
+  <div class="grid g4 legenda">
+    <div class="card"><div class="em">🌱</div><b>Aprendendo</b><span>Está sendo ensinada nas sessões. No sistema: <span class="st int">Intervenção</span></span></div>
+    <div class="card"><div class="em">⭐</div><b>Aprendeu</b><span>Já faz sozinho. No sistema: <span class="st adq">Adquirido</span></span></div>
+    <div class="card"><div class="em">🔁</div><b>Mantendo</b><span>Já aprendeu e é revisada para não esquecer. No sistema: <span class="st man">Manutenção</span></span></div>
+    <div class="card"><div class="em">🌍</div><b>Usa em outros lugares</b><span>Faz com outras pessoas e em outros ambientes. No sistema: <span class="st gen">Generalização</span></span></div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <b>E as barrinhas coloridas?</b> Elas mostram, em cada tentativa registrada, se João Miguel:
+    <div class="chave" style="font-size:15px;margin-top:8px"><span><em style="background:var(--verde)"></em>acertou sozinho</span><span><em style="background:var(--amar)"></em>precisou de ajuda</span><span><em style="background:#E57373"></em>não fez</span></div>
+  </div>
+</section>
+
+<section id="numeros">
+  <h2><span class="ic">📊</span> O semestre em números</h2>
+  <p class="lead">Contagem das habilidades registradas no sistema ao final do semestre.</p>
+  <div class="grid g4 numeros">
+    <div class="card"><div class="n" style="color:var(--verde)">⭐ 9</div><div class="l">habilidades aprendidas</div></div>
+    <div class="card"><div class="n" style="color:var(--azul)">🔁 7</div><div class="l">habilidades sendo mantidas</div></div>
+    <div class="card"><div class="n" style="color:var(--roxo)">🌍 3</div><div class="l">habilidades usadas em outros lugares</div></div>
+    <div class="card"><div class="n" style="color:var(--cinza)">⏳ 16</div><div class="l">atividades ainda sem registro de aplicação</div></div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <b>Desempenho por área (quanto ele acertou sozinho)</b>
+    <div class="barra"><div class="top"><span>✏️ Escrita</span><span>97,63%</span></div><div class="trilho"><i class="a" style="width:97.63%"></i><i class="h" style="width:2.37%"></i></div></div>
+    <div class="barra"><div class="top"><span>📚 Leitura</span><span>92,35%</span></div><div class="trilho"><i class="a" style="width:92.35%"></i><i class="h" style="width:7.65%"></i></div></div>
+    <div class="barra"><div class="top"><span>🧩 Observar, combinar e organizar</span><span>83,33%</span></div><div class="trilho"><i class="a" style="width:83.33%"></i><i class="h" style="width:16.67%"></i></div></div>
+    <div class="barra"><div class="top"><span>🗣️ Nomear e descrever (Tato)</span><span>69,39%</span></div><div class="trilho"><i class="a" style="width:69.39%"></i><i class="h" style="width:29.66%"></i><i class="x" style="width:0.95%"></i></div></div>
+    <div class="barra"><div class="top"><span>👂 Ouvir e compreender (Ouvinte)</span><span>sem percentual geral</span></div><div class="trilho"></div></div>
+    <div class="chave"><span><em style="background:var(--verde)"></em>acertou sozinho</span><span><em style="background:var(--amar)"></em>com ajuda</span><span><em style="background:#E57373"></em>não fez</span></div>
+  </div>
+</section>
+
+<section id="areas">
+  <h2><span class="ic">🧠</span> O que foi trabalhado em cada área</h2>
+  <p class="lead">Registros do programa VB-MAPP Nível 3, acompanhado pela Psicologia.</p>
+
+  <div class="grid" style="gap:20px">
+  <div class="card area" style="border-top-color:#2FA86B">
+    <h3><span class="ic">📚</span> Leitura</h3>
+    <p class="oque">Prestar atenção quando alguém lê uma história e participar da leitura.</p>
+    <div class="cols">
+      <div><h4>⭐ Conquistas</h4><ul class="lista">
+        <li>Fica sentado na mesinha durante a leitura <span class="st adq">Aprendeu</span></li>
+        <li>Conversa com a terapeuta nomeando as figuras do livro <span class="st adq">Aprendeu</span></li>
+        <li>Copia as palavras ditas pela terapeuta <span class="st adq">Aprendeu</span></li>
+      </ul></div>
+      <div><h4>🌱 Aprendendo agora</h4><ul class="lista">
+        <li>Ficar atento ao livro em 75% do tempo de uma história <span class="st int">Aprendendo</span></li>
+        <li>Completar o desenho das figuras <span class="st int">Aprendendo</span></li>
+      </ul></div>
+    </div>
+    <details><summary>Ver detalhes técnicos</summary><table>
+      <tr><th>Alvo</th><th>Acerto</th><th>Ajuda</th><th>Não fez</th></tr>
+      <tr><td>Domínio Leitura</td><td class="num">92,35%</td><td class="num">7,65%</td><td class="num">0,00%</td></tr>
+      <tr><td>11-M Atenta para um livro em 75% das vezes (TO: 3 min)</td><td class="num">92,35%</td><td class="num">7,65%</td><td class="num">0,00%</td></tr>
+      <tr><td>Completar o desenho das figuras</td><td class="num">100,00%</td><td class="num">0,00%</td><td class="num">0,00%</td></tr>
+    </table></details>
+  </div>
+
+  <div class="card area" style="border-top-color:#1AABE3">
+    <h3><span class="ic">✏️</span> Escrita</h3>
+    <p class="oque">Imitar ações de escrita, copiar letras e palavras e usar tesoura, cola e pincel.</p>
+    <div class="cols">
+      <div><h4>⭐ Conquistas</h4><ul class="lista">
+        <li>Copia as letras do alfabeto <span class="st adq">Aprendeu</span></li>
+        <li>Copia as palavras MOLA, CASA, LUA, DADO, PANELA e DEDO <span class="st man">Mantendo</span></li>
+        <li>Liga as letras iguais <span class="st man">Mantendo</span></li>
+        <li>Recorta com tesoura <span class="st gen">Outros lugares</span></li>
+        <li>Recorta e cola figuras <span class="st gen">Outros lugares</span></li>
+      </ul></div>
+      <div><h4>🌱 Aprendendo agora</h4><ul class="lista">
+        <li>Escrever o primeiro nome copiando o modelo <span class="st int">Aprendendo</span></li>
+        <li>Contornar números com cola colorida <span class="st int">Aprendendo</span></li>
+        <li>Pintar as letras com tinta e pincel <span class="st int">Aprendendo</span></li>
+        <li>Colar figuras nos lugares indicados <span class="st int">Aprendendo</span></li>
+        <li>Responder continhas de somar com figuras <span class="st int">Aprendendo</span></li>
+        <li>Recortar e colar figuras de que gosta <span class="st int">Aprendendo</span></li>
+        <li>Recortar e colar palavras; pintar figuras <span class="st sem">Ainda sem registro</span></li>
+      </ul></div>
+    </div>
+    <details><summary>Ver detalhes técnicos</summary><table>
+      <tr><th>Alvo</th><th>Acerto</th><th>Ajuda</th><th>Não fez</th></tr>
+      <tr><td>Domínio Escrita</td><td class="num">97,63%</td><td class="num">2,37%</td><td class="num">0,00%</td></tr>
+      <tr><td>11-M Imita 5 ações escritas modeladas por um adulto</td><td class="num">97,63%</td><td class="num">2,37%</td><td class="num">0,00%</td></tr>
+      <tr><td>Contorna com cola colorida os números</td><td class="num">100,00%</td><td class="num">0,00%</td><td class="num">0,00%</td></tr>
+      <tr><td>Pinta as letras do alfabeto com tinta e pincel</td><td class="num">100,00%</td><td class="num">0,00%</td><td class="num">0,00%</td></tr>
+      <tr><td>Copia em folha o seu primeiro nome</td><td class="num">100,00%</td><td class="num">0,00%</td><td class="num">0,00%</td></tr>
+      <tr><td>Cola as figuras nos lugares indicados</td><td class="num">100,00%</td><td class="num">0,00%</td><td class="num">0,00%</td></tr>
+      <tr><td>Figuras de adição: coloca as respostas indicadas</td><td class="num">100,00%</td><td class="num">0,00%</td><td class="num">0,00%</td></tr>
+      <tr><td>Recortar e colar figuras de interesse</td><td class="num">91,67%</td><td class="num">8,33%</td><td class="num">0,00%</td></tr>
+      <tr><td>Recorta e cola as palavras; pinta as figuras</td><td class="num">0,00%</td><td class="num">0,00%</td><td class="num">0,00%</td></tr>
+    </table></details>
+  </div>
+
+  <div class="card area" style="border-top-color:#4A4396">
+    <h3><span class="ic">👂</span> Ouvir e compreender (Ouvinte)</h3>
+    <p class="oque">Entender o que é dito e escolher o objeto certo quando alguém pede.</p>
+    <div class="cols">
+      <div><h4>⭐ Conquistas</h4><ul class="lista">
+        <li>Entende opostos como grande/pequeno e rápido/devagar <span class="st adq">Aprendeu</span></li>
+        <li>Mostra o que é "cheio", "macio" e "lento" <span class="st adq">Aprendeu</span></li>
+      </ul></div>
+      <div><h4>🌱 Próximos passos</h4><ul class="lista">
+        <li>Achar objetos pela cor e pela forma <span class="st sem">Ainda sem registro</span></li>
+        <li>Ampliar o vocabulário que compreende (1.200 palavras) <span class="st sem">Ainda sem registro</span></li>
+      </ul></div>
+    </div>
+    <details><summary>Ver detalhes técnicos</summary><table>
+      <tr><th>Marco</th><th>Situação</th></tr>
+      <tr><td>13-M Seleciona itens por 4 pares de adjetivos e demonstra 4 pares de advérbios relativos</td><td>Adquirido</td></tr>
+      <tr><td>DAV opostos: cheio, macio, lento</td><td>Adquirido</td></tr>
+      <tr><td>11-M Seleciona itens por cor e forma (arranjo de 6)</td><td>Intervenção – 0,00% / 0,00% / 0,00%</td></tr>
+      <tr><td>15-M Repertório de ouvinte de 1.200 palavras</td><td>Intervenção – 0,00% / 0,00% / 0,00%</td></tr>
+    </table></details>
+  </div>
+
+  <div class="card area" style="border-top-color:#E85D9C">
+    <h3><span class="ic">🗣️</span> Nomear e descrever (Tato)</h3>
+    <p class="oque">Falar sobre o que vê: para que serve, qual o formato, onde está e o que tem de estranho.</p>
+    <div class="cols">
+      <div><h4>⭐ Conquistas</h4><ul class="lista">
+        <li>Diz para que serve a geladeira <span class="st man">Mantendo</span></li>
+        <li>Diz o formato da panela <span class="st man">Mantendo</span></li>
+        <li>Diz que o gatinho está "em cima da mesa" <span class="st adq">Aprendeu</span></li>
+        <li>Diz que o gatinho está "debaixo da mesa" <span class="st man">Mantendo</span></li>
+        <li>Acha o estranho: cadeira com braços <span class="st gen">Outros lugares</span></li>
+        <li>Acha o estranho: frango na máquina de lavar; avião com asas <span class="st man">Mantendo</span></li>
+      </ul></div>
+      <div><h4>🌱 Aprendendo agora</h4><ul class="lista">
+        <li>Dizer o formato da geladeira <span class="st int">Aprendendo</span></li>
+        <li>Dizer o que se faz com a panela <span class="st int">Aprendendo</span></li>
+        <li>Dizer que o gatinho está "do lado da mesa" <span class="st int">Aprendendo</span></li>
+        <li>Achar o estranho: TV de cabeça para baixo; pneu quadrado <span class="st int">Aprendendo</span></li>
+      </ul></div>
+    </div>
+    <details><summary>Ver detalhes técnicos</summary><table>
+      <tr><th>Alvo</th><th>Acerto</th><th>Ajuda</th><th>Não fez</th></tr>
+      <tr><td>Domínio Tato</td><td class="num">69,39%</td><td class="num">29,66%</td><td class="num">0,95%</td></tr>
+      <tr><td>11-M Cor, formato e função de 5 objetos</td><td class="num">68,95%</td><td class="num">29,68%</td><td class="num">1,37%</td></tr>
+      <tr><td>Qual o formato da geladeira?</td><td class="num">65,85%</td><td class="num">31,71%</td><td class="num">2,44%</td></tr>
+      <tr><td>O que você faz com a panela?</td><td class="num">78,57%</td><td class="num">21,43%</td><td class="num">0,00%</td></tr>
+      <tr><td>12-M Preposições e pronomes</td><td class="num">72,81%</td><td class="num">27,19%</td><td class="num">0,00%</td></tr>
+      <tr><td>Onde está o gatinho? Do lado da mesa</td><td class="num">67,65%</td><td class="num">32,35%</td><td class="num">0,00%</td></tr>
+      <tr><td>13-M Adjetivos e advérbios</td><td class="num">66,42%</td><td class="num">32,12%</td><td class="num">1,46%</td></tr>
+      <tr><td>Absurdos: TV de cabeça para baixo</td><td class="num">63,64%</td><td class="num">36,36%</td><td class="num">0,00%</td></tr>
+      <tr><td>Absurdos: pneu quadrado</td><td class="num">82,35%</td><td class="num">17,65%</td><td class="num">0,00%</td></tr>
+    </table></details>
+  </div>
+
+  <div class="card area" style="border-top-color:#F4B400">
+    <h3><span class="ic">🧩</span> Observar, combinar e organizar</h3>
+    <p class="oque">Separar objetos por grupos, montar quebra-cabeças e continuar sequências.</p>
+    <div class="cols">
+      <div><h4>🌱 Aprendendo agora</h4><ul class="lista">
+        <li>Separar por grupos: itens de mochila, animais aquáticos, roupas, brinquedos e meios de transporte <span class="st int">Aprendendo</span></li>
+      </ul></div>
+      <div><h4>⏳ Ainda sem registro de aplicação</h4><ul class="lista">
+        <li>Separar itens de cozinha e ferramentas <span class="st sem">Sem registro</span></li>
+        <li>Montar blocos e quebra-cabeças <span class="st sem">Sem registro</span></li>
+        <li>Continuar sequências (8 atividades) <span class="st sem">Sem registro</span></li>
+      </ul></div>
+    </div>
+    <details><summary>Ver detalhes técnicos</summary><table>
+      <tr><th>Alvo</th><th>Acerto</th><th>Ajuda</th><th>Não fez</th></tr>
+      <tr><td>Domínio</td><td class="num">83,33%</td><td class="num">16,67%</td><td class="num">0,00%</td></tr>
+      <tr><td>14-M Categorização (mochila, aquáticos, roupas, brinquedos, transporte – cada)</td><td class="num">83,33%</td><td class="num">16,67%</td><td class="num">0,00%</td></tr>
+      <tr><td>Categorização: itens de cozinha; ferramentas</td><td class="num">0,00%</td><td class="num">0,00%</td><td class="num">0,00%</td></tr>
+      <tr><td>13-M Blocos e quebra-cabeças</td><td class="num">0,00%</td><td class="num">0,00%</td><td class="num">0,00%</td></tr>
+      <tr><td>15-M Padrões de três passos e sequências (8 alvos)</td><td class="num">0,00%</td><td class="num">0,00%</td><td class="num">0,00%</td></tr>
+    </table></details>
+  </div>
+
+  <div class="vazio">💬 <b>Fonoaudiologia, Psicomotricidade e Psicopedagogia:</b> o relatório do sistema usado aqui não traz registros dessas áreas. As informações delas devem ser conferidas diretamente com cada terapeuta.</div>
+  </div>
+</section>
+
+<section id="metas">
+  <h2><span class="ic">🎯</span> As metas combinadas para o semestre</h2>
+  <p class="lead">Metas definidas no Plano de Ensino Individual de agosto de 2026 e o que o sistema registrou sobre cada uma.</p>
+  <div class="card"><ul class="metas" style="list-style:none;padding:0;margin:0">
+    <li><span class="em">🧮</span><div class="t">Fazer somas simples<small>Continhas com figuras: acertou 100,00% das vezes, ainda em fase de aprendizagem.</small></div><span class="st par">Em parte</span></li>
+    <li><span class="em">🗂️</span><div class="t">Identificar as categorias indicadas<small>Acertou 83,33% em cinco grupos; dois grupos ainda não foram aplicados.</small></div><span class="st par">Em parte</span></li>
+    <li><span class="em">📝</span><div class="t">Copiar pequenos textos em folha pautada<small>O sistema registra cópia de letras, palavras e do nome, mas não de textos.</small></div><span class="st sem">Sem registro</span></li>
+    <li><span class="em">🙋</span><div class="t">Pedir o que quer dizendo "eu quero"<small>Não há registro no relatório do sistema.</small></div><span class="st sem">Sem registro</span></li>
+    <li><span class="em">🔄</span><div class="t">Esperar a vez: "minha vez, sua vez"<small>Não há registro no relatório do sistema.</small></div><span class="st sem">Sem registro</span></li>
+    <li><span class="em">💭</span><div class="t">Contar fatos que aconteceram<small>Não há registro no relatório do sistema.</small></div><span class="st sem">Sem registro</span></li>
+    <li><span class="em">🔗</span><div class="t">Montar frases usando palavras de ligação ("e", "porque"...)<small>Não há registro no relatório do sistema.</small></div><span class="st sem">Sem registro</span></li>
+    <li><span class="em">🤸</span><div class="t">Andar de "carrinho de mão" por 2 metros<small>Não há registro no relatório do sistema.</small></div><span class="st sem">Sem registro</span></li>
+    <li><span class="em">🦩</span><div class="t">Ficar em um pé só por 5 segundos<small>Não há registro no relatório do sistema.</small></div><span class="st sem">Sem registro</span></li>
+    <li><span class="em">⭕</span><div class="t">Pular de costas dentro do bambolê<small>Não há registro no relatório do sistema.</small></div><span class="st sem">Sem registro</span></li>
+  </ul></div>
+</section>
+
+<section id="casa" class="casa">
+  <h2><span class="ic">🏡</span> Como ajudar em casa</h2>
+  <div class="aviso">⚠️ <b>Sugestões em validação.</b> As ideias abaixo traduzem para o dia a dia as habilidades registradas no semestre. Antes de colocá-las em prática, confirme com a equipe terapêutica a melhor forma de fazer.</div>
+  <div class="grid g2">
+    <div class="card"><div class="em">📖</div><h4>Hora da história</h4><p>Leiam um livro juntos e peça para ele mostrar e dizer o nome das figuras.</p><small>Ligado a: Leitura</small></div>
+    <div class="card"><div class="em">🐱</div><h4>Brincadeira do "onde está?"</h4><p>Esconda um brinquedo em cima, debaixo ou do lado da mesa e pergunte onde ele está.</p><small>Ligado a: Tato – preposições</small></div>
+    <div class="card"><div class="em">🍳</div><h4>Pra que serve?</h4><p>Na cozinha, pergunte para que serve cada objeto e qual é o formato dele.</p><small>Ligado a: Tato – formato e função</small></div>
+    <div class="card"><div class="em">🧺</div><h4>Arrumação divertida</h4><p>Na hora de guardar, separem juntos roupas, brinquedos e carrinhos em grupos.</p><small>Ligado a: Categorização</small></div>
+    <div class="card"><div class="em">✂️</div><h4>Ateliê de recorte e escrita</h4><p>Ofereça papel, tesoura sem ponta e cola, e incentive-o a escrever o próprio nome.</p><small>Ligado a: Escrita</small></div>
+    <div class="card"><div class="em">🤪</div><h4>O que tem de estranho?</h4><p>Mostre desenhos com coisas fora do lugar e pergunte o que está errado.</p><small>Ligado a: Tato de absurdos</small></div>
+  </div>
+</section>
+
+<section id="glossario">
+  <h2><span class="ic">🔤</span> Palavras que aparecem no relatório</h2>
+  <div class="card"><dl class="glossario">
+    <dt>TEA</dt><dd>Transtorno do Espectro Autista.</dd>
+    <dt>VB-MAPP</dt><dd>Instrumento que organiza as habilidades de linguagem e aprendizagem em etapas (níveis 1, 2 e 3) e acompanha o progresso da criança.</dd>
+    <dt>Marco (ex.: 11-M, 13-M)</dt><dd>Uma habilidade esperada do instrumento VB-MAPP. O número indica a posição do marco na escala.</dd>
+    <dt>Tato</dt><dd>Nomear ou descrever algo que a criança vê, ouve ou percebe.</dd>
+    <dt>Ouvinte</dt><dd>Compreender o que outra pessoa diz e responder com uma ação, como apontar ou pegar.</dd>
+    <dt>Mando</dt><dd>Pedir algo que deseja, como "eu quero água".</dd>
+    <dt>Generalização</dt><dd>Usar a habilidade com outras pessoas, outros materiais e outros lugares, além da sessão.</dd>
+  </dl></div>
+</section>
+
+<section>
+  <div class="card passos">
+    <h2><span class="ic">🚀</span> E agora?</h2>
+    <p style="margin:0">No início do próximo semestre, a equipe fará uma reavaliação para verificar se João Miguel manteve as habilidades aprendidas. Com esse resultado, o plano de ensino será ajustado, com novas atividades ou com a continuidade das que ainda forem necessárias.</p>
+  </div>
+</section>
+</div>
+
+<footer><div class="wrap">
+  <p><b>Fontes:</b> Relatório de Desempenho do sistema, programa PGR – VB-MAPP Nível 3, emitido em 10/12/2026 (AT Psicólogo Clínico), e Plano de Ensino Individual 2026-2 (agosto de 2026).</p>
+  <p>🔒 Documento com dados de saúde protegidos pela LGPD e pelo sigilo profissional. Compartilhe apenas com a família e a equipe responsável.</p>
+  <p>Rascunho para validação da equipe da Clínica TEIA. Aparecida de Goiânia, dezembro de 2026.</p>
+</div></footer>
+</body>
+</html>
