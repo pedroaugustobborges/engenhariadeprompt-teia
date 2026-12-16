@@ -1,0 +1,856 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Certificado – Engenharia de Prompts e Uso Seguro de IA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ── Reset & Tokens ─────────────────────────────────────────── */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --indigo: #312783;
+        --indigo-deep: #251d66;
+        --indigo-mid: #3f339a;
+        --cyan: #00a0e3;
+        --ink: #1b1840;
+        --ink-2: #4a4870;
+        --mist: #eef0fa;
+        --canvas: #fafbfe;
+        --rule: #d0d3ec;
+
+        --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+        --font-sans:
+          "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+      }
+
+      html,
+      body {
+        width: 100%;
+        min-height: 100%;
+        background: #d8dbe8;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: var(--font-sans);
+        color: var(--ink);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      /* ── Certificate Sheet (Exact A4 Landscape) ─────────────────── */
+      .cert {
+        width: 297mm;
+        height: 210mm;
+        background: var(--canvas);
+        position: relative;
+        overflow: hidden;
+        margin: 12mm auto;
+        box-shadow: 0 12px 48px rgba(27, 24, 64, 0.18);
+        padding: 10.5mm;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* ── Double Hairline Frame (0.75pt) ─────────────────────────── */
+      .frame-outer,
+      .frame-inner {
+        position: absolute;
+        pointer-events: none;
+        z-index: 10;
+      }
+
+      .frame-outer {
+        inset: 6mm;
+        border: 0.75pt solid rgba(49, 39, 131, 0.55);
+      }
+
+      .frame-inner {
+        inset: 8.2mm;
+        border: 0.75pt solid var(--rule);
+      }
+
+      /* ── Geometric Corner Ornaments ─────────────────────────────── */
+      .corner {
+        position: absolute;
+        width: 11mm;
+        height: 11mm;
+        pointer-events: none;
+        z-index: 12;
+      }
+
+      .corner svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      .corner-tl {
+        top: 4.8mm;
+        left: 4.8mm;
+      }
+
+      .corner-tr {
+        top: 4.8mm;
+        right: 4.8mm;
+        transform: scaleX(-1);
+      }
+
+      .corner-bl {
+        bottom: 4.8mm;
+        left: 4.8mm;
+        transform: scaleY(-1);
+      }
+
+      .corner-br {
+        bottom: 4.8mm;
+        right: 4.8mm;
+        transform: scale(-1, -1);
+      }
+
+      /* ── Inner Canvas Wrapper ───────────────────────────────────── */
+      .cert-inner {
+        position: relative;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        background: var(--canvas);
+        z-index: 2;
+      }
+
+      /* ── Subtle Center Geometric Watermark ──────────────────────── */
+      .watermark {
+        position: absolute;
+        inset: 22mm 0 14mm 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+        z-index: 1;
+        overflow: hidden;
+      }
+
+      .watermark svg {
+        width: 128mm;
+        height: 128mm;
+        opacity: 0.04;
+      }
+
+      /* ── Dark-Indigo Institutional Header Band ──────────────────── */
+      .header {
+        position: relative;
+        z-index: 5;
+        display: flex;
+        align-items: center;
+        gap: 6.5mm;
+        padding: 5.5mm 11mm;
+        background: linear-gradient(
+          100deg,
+          var(--indigo) 0%,
+          #2b2275 56%,
+          var(--indigo-deep) 100%
+        );
+        border-bottom: 1.5pt solid var(--cyan);
+        flex-shrink: 0;
+      }
+
+      .header-logos {
+        display: flex;
+        align-items: center;
+        gap: 6mm;
+      }
+
+      .header img {
+        height: 8.5mm;
+        width: auto;
+        max-width: 36mm;
+        object-fit: contain;
+        display: block;
+      }
+
+      .header .sep {
+        width: 1px;
+        height: 6.5mm;
+        background: rgba(238, 240, 250, 0.28);
+        flex-shrink: 0;
+      }
+
+      .header .institution {
+        margin-left: auto;
+        text-align: right;
+        font-size: 7.5pt;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        color: rgba(238, 240, 250, 0.78);
+        line-height: 1.45;
+      }
+
+      .header .institution strong {
+        display: block;
+        font-size: 8.5pt;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        color: #ffffff;
+      }
+
+      /* ── Main Certificate Body ──────────────────────────────────── */
+      .body {
+        position: relative;
+        z-index: 4;
+        flex: 1;
+        padding: 9.5mm 14mm 7mm 14mm;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .content-block {
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Heading */
+      .heading-group {
+        display: flex;
+        align-items: center;
+        gap: 4.5mm;
+        margin-bottom: 5.5mm;
+      }
+
+      .heading-accent {
+        width: 10mm;
+        height: 1.5pt;
+        background: var(--cyan);
+        flex-shrink: 0;
+      }
+
+      .cert-heading {
+        font-family: var(--font-serif);
+        font-size: 21pt;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        color: var(--indigo);
+        line-height: 1.1;
+      }
+
+      /* Intro */
+      .cert-intro {
+        font-size: 9.2pt;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--ink-2);
+        margin-bottom: 2.2mm;
+      }
+
+      /* Participant Name */
+      .participant-name-wrap {
+        position: relative;
+        width: 100%;
+        padding-bottom: 3.2mm;
+        margin-bottom: 5.5mm;
+        border-bottom: 0.75pt solid var(--rule);
+      }
+
+      .participant-name-wrap::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -0.75pt;
+        width: 34mm;
+        height: 1.5pt;
+        background: var(--cyan);
+      }
+
+      .participant-name {
+        font-family: var(--font-serif);
+        font-size: 35pt;
+        font-weight: 700;
+        color: var(--indigo);
+        letter-spacing: -0.01em;
+        line-height: 1.08;
+        white-space: nowrap;
+        max-width: 100%;
+      }
+
+      /* Body Copy */
+      .cert-body-text {
+        font-size: 10pt;
+        font-weight: 400;
+        color: var(--ink);
+        line-height: 1.68;
+        max-width: 236mm;
+      }
+
+      .cert-body-text strong {
+        font-weight: 700;
+        color: var(--indigo);
+      }
+
+      /* ── Structured Horizontal Metadata Bar ─────────────────────── */
+      .details-strip {
+        display: grid;
+        grid-template-columns: 1.15fr 1.05fr 0.65fr 1.55fr;
+        margin-top: 7mm;
+        border-top: 0.75pt solid var(--rule);
+        border-bottom: 0.75pt solid var(--rule);
+        background: rgba(238, 240, 250, 0.35);
+      }
+
+      .detail-item {
+        padding: 3.2mm 5mm;
+        border-right: 1px solid var(--rule);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .detail-item:first-child {
+        padding-left: 2mm;
+      }
+
+      .detail-item:last-child {
+        border-right: none;
+        padding-right: 2mm;
+      }
+
+      .detail-item span {
+        display: block;
+        font-size: 6.7pt;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: var(--ink-2);
+        margin-bottom: 1.1mm;
+      }
+
+      .detail-item strong {
+        font-size: 9pt;
+        font-weight: 700;
+        color: var(--ink);
+        line-height: 1.3;
+      }
+
+      /* ── Signatures & Institutional Seal Area ───────────────────── */
+      .signatures-area {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 10mm;
+        margin-top: 5mm;
+      }
+
+      .signatures-group {
+        display: flex;
+        align-items: flex-end;
+        gap: 16mm;
+        padding-bottom: 1mm;
+      }
+
+      .sig {
+        width: 58mm;
+      }
+
+      .sig-line {
+        width: 100%;
+        height: 0.75pt;
+        background: var(--ink);
+        margin-bottom: 2.2mm;
+      }
+
+      .sig-name {
+        font-size: 9.2pt;
+        font-weight: 700;
+        color: var(--ink);
+        line-height: 1.3;
+      }
+
+      .sig-role {
+        font-size: 7.6pt;
+        font-weight: 500;
+        color: var(--ink-2);
+        letter-spacing: 0.02em;
+        line-height: 1.4;
+      }
+
+      /* Institutional Seal + Location/Date */
+      .seal-date-block {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2.5mm;
+        flex-shrink: 0;
+      }
+
+      .institutional-seal {
+        width: 26mm;
+        height: 26mm;
+        display: block;
+      }
+
+      .date-line {
+        font-size: 8pt;
+        font-weight: 500;
+        color: var(--ink-2);
+        letter-spacing: 0.01em;
+        text-align: center;
+        white-space: nowrap;
+      }
+
+      /* ── Institutional Footer ───────────────────────────────────── */
+      .footer {
+        position: relative;
+        z-index: 4;
+        padding: 3.4mm 14mm;
+        border-top: 0.75pt solid var(--rule);
+        background: var(--mist);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8mm;
+        flex-shrink: 0;
+      }
+
+      .footer-left {
+        font-size: 6.8pt;
+        font-weight: 400;
+        color: var(--ink-2);
+        line-height: 1.45;
+      }
+
+      .footer-right {
+        font-size: 7pt;
+        font-weight: 600;
+        color: var(--indigo);
+        text-align: right;
+        line-height: 1.45;
+        white-space: nowrap;
+      }
+
+      .footer-right span {
+        font-weight: 500;
+        color: var(--ink-2);
+      }
+
+      /* ── Print Fidelity (Exact A4 Landscape PDF Export) ─────────── */
+      @page {
+        size: A4 landscape;
+        margin: 0;
+      }
+
+      @media print {
+        *,
+        *::before,
+        *::after {
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+        }
+
+        html,
+        body {
+          width: 297mm;
+          height: 210mm;
+          background: none;
+          margin: 0;
+          padding: 0;
+          display: block;
+        }
+
+        .cert {
+          width: 297mm;
+          height: 210mm;
+          margin: 0;
+          box-shadow: none;
+          page-break-after: avoid;
+          break-after: avoid;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="cert">
+      <!-- Double hairline outer frame -->
+      <div class="frame-outer" aria-hidden="true"></div>
+      <div class="frame-inner" aria-hidden="true"></div>
+
+      <!-- Subtle geometric corner ornaments -->
+      <div class="corner corner-tl" aria-hidden="true">
+        <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M5 24V5H24" stroke="#312783" stroke-width="1.35" />
+          <path d="M13 20V13H20" stroke="#00a0e3" stroke-width="1" />
+          <rect x="3.5" y="3.5" width="3" height="3" fill="#00a0e3" />
+        </svg>
+      </div>
+      <div class="corner corner-tr" aria-hidden="true">
+        <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M5 24V5H24" stroke="#312783" stroke-width="1.35" />
+          <path d="M13 20V13H20" stroke="#00a0e3" stroke-width="1" />
+          <rect x="3.5" y="3.5" width="3" height="3" fill="#00a0e3" />
+        </svg>
+      </div>
+      <div class="corner corner-bl" aria-hidden="true">
+        <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M5 24V5H24" stroke="#312783" stroke-width="1.35" />
+          <path d="M13 20V13H20" stroke="#00a0e3" stroke-width="1" />
+          <rect x="3.5" y="3.5" width="3" height="3" fill="#00a0e3" />
+        </svg>
+      </div>
+      <div class="corner corner-br" aria-hidden="true">
+        <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M5 24V5H24" stroke="#312783" stroke-width="1.35" />
+          <path d="M13 20V13H20" stroke="#00a0e3" stroke-width="1" />
+          <rect x="3.5" y="3.5" width="3" height="3" fill="#00a0e3" />
+        </svg>
+      </div>
+
+      <div class="cert-inner">
+        <!-- Faint center geometric watermark -->
+        <div class="watermark" aria-hidden="true">
+          <svg
+            viewBox="0 0 400 400"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <circle
+              cx="200"
+              cy="200"
+              r="184"
+              stroke="#312783"
+              stroke-width="1.5"
+            />
+            <circle
+              cx="200"
+              cy="200"
+              r="164"
+              stroke="#312783"
+              stroke-width="1"
+              stroke-dasharray="4 6"
+            />
+            <circle
+              cx="200"
+              cy="200"
+              r="126"
+              stroke="#00a0e3"
+              stroke-width="1.2"
+            />
+            <circle
+              cx="200"
+              cy="200"
+              r="82"
+              stroke="#312783"
+              stroke-width="1"
+            />
+            <rect
+              x="108"
+              y="108"
+              width="184"
+              height="184"
+              stroke="#312783"
+              stroke-width="1.1"
+            />
+            <rect
+              x="108"
+              y="108"
+              width="184"
+              height="184"
+              transform="rotate(45 200 200)"
+              stroke="#312783"
+              stroke-width="1.1"
+            />
+            <line
+              x1="200"
+              y1="16"
+              x2="200"
+              y2="384"
+              stroke="#312783"
+              stroke-width="0.75"
+            />
+            <line
+              x1="16"
+              y1="200"
+              x2="384"
+              y2="200"
+              stroke="#312783"
+              stroke-width="0.75"
+            />
+            <path
+              d="M188 156H212V188H244V212H212V244H188V212H156V188H188V156Z"
+              stroke="#00a0e3"
+              stroke-width="1.5"
+            />
+          </svg>
+        </div>
+
+        <!-- Dark-indigo header band -->
+        <header class="header">
+          <div class="header-logos">
+            <img src="logo-agir.png" alt="Agir" />
+            <div class="sep" aria-hidden="true"></div>
+            <img src="daherlab_logo.png" alt="Daher Lab" />
+            <div class="sep" aria-hidden="true"></div>
+            <img src="TDS_logo.png" alt="TDS" />
+          </div>
+          <div class="institution">
+            <strong>Clínica TEIA · Agir</strong>
+            Goiânia – GO
+          </div>
+        </header>
+
+        <!-- Certificate main body -->
+        <main class="body">
+          <div class="content-block">
+            <div class="heading-group">
+              <div class="heading-accent" aria-hidden="true"></div>
+              <h1 class="cert-heading">Certificado de Participação</h1>
+            </div>
+
+            <p class="cert-intro">Certificamos que</p>
+
+            <div class="participant-name-wrap">
+              <div class="participant-name" id="cert-name"></div>
+            </div>
+
+            <p class="cert-body-text">
+              participou, na condição de <strong>ouvinte</strong>, da oficina
+              <strong
+                >"Engenharia de Prompts e Uso Seguro de Inteligência
+                Artificial"</strong
+              >, atividade de formação continuada voltada à aplicação prática de
+              IA generativa em processos clínicos e administrativos, promovida
+              pela <strong>Clínica TEIA – Agir</strong> em parceria com o
+              <strong>Daher Lab</strong> e a <strong>COTDS</strong>.
+            </p>
+
+            <!-- Structured horizontal metadata bar -->
+            <div class="details-strip">
+              <div class="detail-item">
+                <span>Data</span>
+                <strong>11 de dezembro de 2026</strong>
+              </div>
+              <div class="detail-item">
+                <span>Carga horária</span>
+                <strong>1 hora e 30 minutos</strong>
+              </div>
+              <div class="detail-item">
+                <span>Modalidade</span>
+                <strong>Online</strong>
+              </div>
+              <div class="detail-item">
+                <span>Local</span>
+                <strong>Clínica TEIA – Agir, Goiânia – GO</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Signatures & Institutional Seal -->
+          <div class="signatures-area">
+            <div class="signatures-group">
+              <div class="sig">
+                <div class="sig-line"></div>
+                <div class="sig-name">Manoel Oscar</div>
+                <div class="sig-role">Instrutor · COTDS</div>
+              </div>
+              <div class="sig">
+                <div class="sig-line"></div>
+                <div class="sig-name">Pedro Borges</div>
+                <div class="sig-role">Instrutor · Daherlab</div>
+              </div>
+            </div>
+
+            <div class="seal-date-block">
+              <svg
+                class="institutional-seal"
+                viewBox="0 0 120 120"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                role="img"
+                aria-label="Selo Institucional – Transformação Digital em Saúde · Agir"
+              >
+                <defs>
+                  <path
+                    id="seal-arc-top"
+                    d="M 17.68,73.75 A 44.5,44.5 0 1,1 102.32,73.75"
+                  />
+                  <path
+                    id="seal-arc-bottom"
+                    d="M 23.36,88.63 A 46.5,46.5 0 0,0 96.64,88.63"
+                  />
+                </defs>
+
+                <!-- Concentric precision rings -->
+                <circle
+                  cx="60"
+                  cy="60"
+                  r="56.5"
+                  stroke="#312783"
+                  stroke-width="1.2"
+                />
+                <circle
+                  cx="60"
+                  cy="60"
+                  r="53"
+                  stroke="#312783"
+                  stroke-width="0.55"
+                  stroke-dasharray="2 2.2"
+                />
+                <circle
+                  cx="60"
+                  cy="60"
+                  r="35.5"
+                  stroke="#00a0e3"
+                  stroke-width="0.9"
+                />
+                <circle
+                  cx="60"
+                  cy="60"
+                  r="32.5"
+                  stroke="#d0d3ec"
+                  stroke-width="0.6"
+                />
+
+                <!-- Circular institutional typography -->
+                <text
+                  fill="#312783"
+                  font-family="Plus Jakarta Sans, sans-serif"
+                  font-size="5.5"
+                  font-weight="700"
+                  letter-spacing="1.05"
+                >
+                  <textPath
+                    href="#seal-arc-top"
+                    startOffset="50%"
+                    text-anchor="middle"
+                  >
+                    TRANSFORMAÇÃO DIGITAL EM SAÚDE
+                  </textPath>
+                </text>
+
+                <text
+                  fill="#312783"
+                  font-family="Plus Jakarta Sans, sans-serif"
+                  font-size="6.2"
+                  font-weight="700"
+                  letter-spacing="2.2"
+                >
+                  <textPath
+                    href="#seal-arc-bottom"
+                    startOffset="50%"
+                    text-anchor="middle"
+                  >
+                    AGIR
+                  </textPath>
+                </text>
+
+                <!-- Accent separator nodes -->
+                <circle cx="20" cy="79.5" r="1.5" fill="#00a0e3" />
+                <circle cx="100" cy="79.5" r="1.5" fill="#00a0e3" />
+
+                <!-- Center minimalist Swiss digital-health emblem -->
+                <path
+                  d="M57 42H63V51H72V57H63V66H57V57H48V51H57V42Z"
+                  stroke="#312783"
+                  stroke-width="1.35"
+                />
+                <circle cx="60" cy="54" r="2.2" fill="#00a0e3" />
+                <line
+                  x1="47"
+                  y1="71"
+                  x2="73"
+                  y2="71"
+                  stroke="#d0d3ec"
+                  stroke-width="0.8"
+                />
+                <text
+                  x="60"
+                  y="80"
+                  text-anchor="middle"
+                  fill="#4a4870"
+                  font-family="Plus Jakarta Sans, sans-serif"
+                  font-size="6.4"
+                  font-weight="700"
+                  letter-spacing="1.6"
+                >
+                  2026
+                </text>
+              </svg>
+
+              <div class="date-line">Goiânia, 11 de dezembro de 2026.</div>
+            </div>
+          </div>
+        </main>
+
+        <!-- Institutional footer -->
+        <footer class="footer">
+          <div class="footer-left">
+            Documento emitido pela Diretoria de Transformação Digital em Saúde –
+            Agir · Válido para comprovação de atividades extracurriculares junto
+            à CAPES e demais órgãos.
+          </div>
+          <div class="footer-right">
+            Oficina de Engenharia de Prompts e Uso Seguro de IA<br />
+            <span>Turma: 11/12/2026</span>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <script>
+      /* ================================================================
+         EDITE APENAS ESTA LINHA PARA ALTERAR O NOME DO PARTICIPANTE:
+         ================================================================ */
+      const NOME_DO_PARTICIPANTE = "Nome Completo do Participante";
+      /* ================================================================ */
+
+      (function renderCertificateName() {
+        const nameEl = document.getElementById("cert-name");
+        if (!nameEl) return;
+
+        nameEl.textContent = NOME_DO_PARTICIPANTE;
+
+        function fitName() {
+          const maxPt = 35;
+          const minSingleLinePt = 20;
+          let sizePt = maxPt;
+
+          nameEl.style.whiteSpace = "nowrap";
+          nameEl.style.fontSize = sizePt + "pt";
+          nameEl.style.lineHeight = "1.08";
+
+          while (
+            nameEl.scrollWidth > nameEl.clientWidth &&
+            sizePt > minSingleLinePt
+          ) {
+            sizePt -= 0.5;
+            nameEl.style.fontSize = sizePt + "pt";
+          }
+
+          if (nameEl.scrollWidth > nameEl.clientWidth) {
+            nameEl.style.whiteSpace = "normal";
+            nameEl.style.fontSize = "19pt";
+            nameEl.style.lineHeight = "1.12";
+          }
+        }
+
+        fitName();
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(fitName);
+        }
+        window.addEventListener("resize", fitName);
+      })();
+    </script>
+  </body>
+</html>
